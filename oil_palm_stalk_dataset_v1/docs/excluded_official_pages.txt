@@ -1,0 +1,6 @@
+Official PDF pages excluded from v1:
+
+21, 34, 45, 52, 118, 119, 148, 158 = multi-photo collages
+65 = phone screenshot
+159 = ID-card screenshot
+169-174 = financial/document pages

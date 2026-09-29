@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Archives / temporary files
+*.zip
+*.rar
+*.7z
+*.tmp
+
+# CVAT temporary/export files
+cvat_export/
+
+# Original source PDF
+Oilpalm project file 1.pdf
