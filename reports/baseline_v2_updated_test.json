@@ -1,0 +1,15 @@
+{
+  "model": "baseline_v2_updated_test",
+  "weights": "C:\\Users\\M jitendra\\OneDrive\\Desktop\\palm_fruits_4\\runs\\palm_stalk_baseline_v2\\weights\\best.pt",
+  "split": "test",
+  "images": 13,
+  "precision": 0.6338161400272223,
+  "recall": 0.6298701298701299,
+  "f1": 0.6318369740064664,
+  "map50": 0.604230111621908,
+  "map50_95": 0.2583693320437567,
+  "false_positives": 45,
+  "false_negatives": 53,
+  "inference_time_ms_per_image": 213.67959999658453,
+  "plots_dir": "C:\\Users\\M jitendra\\OneDrive\\Desktop\\palm_fruits_4\\reports\\evaluation\\baseline_v2_updated_test2"
+}

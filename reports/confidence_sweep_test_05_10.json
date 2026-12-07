@@ -1,0 +1,440 @@
+{
+  "split": "test",
+  "thresholds": [
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "method": "confidence-ordered greedy one-to-one matching at IoU 0.50; predictions generated at conf=0.001; CPU; imgsz=640",
+  "note": "Threshold selected on validation data; reserve the test split for final evaluation.",
+  "models": {
+    "Baseline V2": {
+      "weights": "C:\\Users\\M jitendra\\OneDrive\\Desktop\\palm_fruits_4\\runs\\palm_stalk_baseline_v2\\weights\\best.pt",
+      "images": 13,
+      "ground_truth_stalks": 141,
+      "image_size": 640,
+      "matching_iou": 0.5,
+      "prediction_floor_confidence": 0.001,
+      "thresholds": [
+        {
+          "confidence": 0.5,
+          "true_positives": 34,
+          "false_positives": 23,
+          "false_negatives": 107,
+          "precision": 0.5964912280701754,
+          "recall": 0.24113475177304963,
+          "f1": 0.3434343434343434,
+          "detections": 57
+        },
+        {
+          "confidence": 0.55,
+          "true_positives": 27,
+          "false_positives": 18,
+          "false_negatives": 114,
+          "precision": 0.6,
+          "recall": 0.19148936170212766,
+          "f1": 0.29032258064516125,
+          "detections": 45
+        },
+        {
+          "confidence": 0.6,
+          "true_positives": 20,
+          "false_positives": 11,
+          "false_negatives": 121,
+          "precision": 0.6451612903225806,
+          "recall": 0.14184397163120568,
+          "f1": 0.23255813953488375,
+          "detections": 31
+        },
+        {
+          "confidence": 0.65,
+          "true_positives": 14,
+          "false_positives": 8,
+          "false_negatives": 127,
+          "precision": 0.6363636363636364,
+          "recall": 0.09929078014184398,
+          "f1": 0.17177914110429446,
+          "detections": 22
+        },
+        {
+          "confidence": 0.7,
+          "true_positives": 12,
+          "false_positives": 5,
+          "false_negatives": 129,
+          "precision": 0.7058823529411765,
+          "recall": 0.0851063829787234,
+          "f1": 0.1518987341772152,
+          "detections": 17
+        },
+        {
+          "confidence": 0.75,
+          "true_positives": 8,
+          "false_positives": 3,
+          "false_negatives": 133,
+          "precision": 0.7272727272727273,
+          "recall": 0.05673758865248227,
+          "f1": 0.10526315789473685,
+          "detections": 11
+        },
+        {
+          "confidence": 0.8,
+          "true_positives": 4,
+          "false_positives": 1,
+          "false_negatives": 137,
+          "precision": 0.8,
+          "recall": 0.028368794326241134,
+          "f1": 0.0547945205479452,
+          "detections": 5
+        },
+        {
+          "confidence": 0.85,
+          "true_positives": 2,
+          "false_positives": 1,
+          "false_negatives": 139,
+          "precision": 0.6666666666666666,
+          "recall": 0.014184397163120567,
+          "f1": 0.027777777777777776,
+          "detections": 3
+        },
+        {
+          "confidence": 0.9,
+          "true_positives": 2,
+          "false_positives": 1,
+          "false_negatives": 139,
+          "precision": 0.6666666666666666,
+          "recall": 0.014184397163120567,
+          "f1": 0.027777777777777776,
+          "detections": 3
+        },
+        {
+          "confidence": 0.95,
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 141,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "detections": 0
+        },
+        {
+          "confidence": 1.0,
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 141,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "detections": 0
+        }
+      ],
+      "best_f1": {
+        "confidence": 0.5,
+        "true_positives": 34,
+        "false_positives": 23,
+        "false_negatives": 107,
+        "precision": 0.5964912280701754,
+        "recall": 0.24113475177304963,
+        "f1": 0.3434343434343434,
+        "detections": 57
+      },
+      "at_current_interface_confidence_0_25": {
+        "confidence": 0.5,
+        "true_positives": 34,
+        "false_positives": 23,
+        "false_negatives": 107,
+        "precision": 0.5964912280701754,
+        "recall": 0.24113475177304963,
+        "f1": 0.3434343434343434,
+        "detections": 57
+      }
+    },
+    "Baseline V3": {
+      "weights": "C:\\Users\\M jitendra\\OneDrive\\Desktop\\palm_fruits_4\\runs\\palm_stalk_v3\\weights\\best.pt",
+      "images": 13,
+      "ground_truth_stalks": 141,
+      "image_size": 640,
+      "matching_iou": 0.5,
+      "prediction_floor_confidence": 0.001,
+      "thresholds": [
+        {
+          "confidence": 0.5,
+          "true_positives": 40,
+          "false_positives": 21,
+          "false_negatives": 101,
+          "precision": 0.6557377049180327,
+          "recall": 0.28368794326241137,
+          "f1": 0.396039603960396,
+          "detections": 61
+        },
+        {
+          "confidence": 0.55,
+          "true_positives": 35,
+          "false_positives": 16,
+          "false_negatives": 106,
+          "precision": 0.6862745098039216,
+          "recall": 0.24822695035460993,
+          "f1": 0.3645833333333333,
+          "detections": 51
+        },
+        {
+          "confidence": 0.6,
+          "true_positives": 29,
+          "false_positives": 13,
+          "false_negatives": 112,
+          "precision": 0.6904761904761905,
+          "recall": 0.20567375886524822,
+          "f1": 0.31693989071038253,
+          "detections": 42
+        },
+        {
+          "confidence": 0.65,
+          "true_positives": 22,
+          "false_positives": 10,
+          "false_negatives": 119,
+          "precision": 0.6875,
+          "recall": 0.15602836879432624,
+          "f1": 0.2543352601156069,
+          "detections": 32
+        },
+        {
+          "confidence": 0.7,
+          "true_positives": 20,
+          "false_positives": 8,
+          "false_negatives": 121,
+          "precision": 0.7142857142857143,
+          "recall": 0.14184397163120568,
+          "f1": 0.2366863905325444,
+          "detections": 28
+        },
+        {
+          "confidence": 0.75,
+          "true_positives": 14,
+          "false_positives": 5,
+          "false_negatives": 127,
+          "precision": 0.7368421052631579,
+          "recall": 0.09929078014184398,
+          "f1": 0.17500000000000002,
+          "detections": 19
+        },
+        {
+          "confidence": 0.8,
+          "true_positives": 10,
+          "false_positives": 4,
+          "false_negatives": 131,
+          "precision": 0.7142857142857143,
+          "recall": 0.07092198581560284,
+          "f1": 0.12903225806451615,
+          "detections": 14
+        },
+        {
+          "confidence": 0.85,
+          "true_positives": 7,
+          "false_positives": 2,
+          "false_negatives": 134,
+          "precision": 0.7777777777777778,
+          "recall": 0.04964539007092199,
+          "f1": 0.09333333333333334,
+          "detections": 9
+        },
+        {
+          "confidence": 0.9,
+          "true_positives": 4,
+          "false_positives": 1,
+          "false_negatives": 137,
+          "precision": 0.8,
+          "recall": 0.028368794326241134,
+          "f1": 0.0547945205479452,
+          "detections": 5
+        },
+        {
+          "confidence": 0.95,
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 140,
+          "precision": 1.0,
+          "recall": 0.0070921985815602835,
+          "f1": 0.014084507042253521,
+          "detections": 1
+        },
+        {
+          "confidence": 1.0,
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 141,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "detections": 0
+        }
+      ],
+      "best_f1": {
+        "confidence": 0.5,
+        "true_positives": 40,
+        "false_positives": 21,
+        "false_negatives": 101,
+        "precision": 0.6557377049180327,
+        "recall": 0.28368794326241137,
+        "f1": 0.396039603960396,
+        "detections": 61
+      },
+      "at_current_interface_confidence_0_25": {
+        "confidence": 0.5,
+        "true_positives": 40,
+        "false_positives": 21,
+        "false_negatives": 101,
+        "precision": 0.6557377049180327,
+        "recall": 0.28368794326241137,
+        "f1": 0.396039603960396,
+        "detections": 61
+      }
+    },
+    "YOLOv8m": {
+      "weights": "C:\\Users\\M jitendra\\OneDrive\\Desktop\\palm_fruits_4\\runs\\palm_stalk_yolov8m\\weights\\best.pt",
+      "images": 13,
+      "ground_truth_stalks": 141,
+      "image_size": 640,
+      "matching_iou": 0.5,
+      "prediction_floor_confidence": 0.001,
+      "thresholds": [
+        {
+          "confidence": 0.5,
+          "true_positives": 56,
+          "false_positives": 44,
+          "false_negatives": 85,
+          "precision": 0.56,
+          "recall": 0.3971631205673759,
+          "f1": 0.4647302904564316,
+          "detections": 100
+        },
+        {
+          "confidence": 0.55,
+          "true_positives": 55,
+          "false_positives": 37,
+          "false_negatives": 86,
+          "precision": 0.5978260869565217,
+          "recall": 0.3900709219858156,
+          "f1": 0.4721030042918455,
+          "detections": 92
+        },
+        {
+          "confidence": 0.6,
+          "true_positives": 52,
+          "false_positives": 33,
+          "false_negatives": 89,
+          "precision": 0.611764705882353,
+          "recall": 0.36879432624113473,
+          "f1": 0.46017699115044247,
+          "detections": 85
+        },
+        {
+          "confidence": 0.65,
+          "true_positives": 50,
+          "false_positives": 26,
+          "false_negatives": 91,
+          "precision": 0.6578947368421053,
+          "recall": 0.3546099290780142,
+          "f1": 0.4608294930875576,
+          "detections": 76
+        },
+        {
+          "confidence": 0.7,
+          "true_positives": 44,
+          "false_positives": 22,
+          "false_negatives": 97,
+          "precision": 0.6666666666666666,
+          "recall": 0.3120567375886525,
+          "f1": 0.4251207729468599,
+          "detections": 66
+        },
+        {
+          "confidence": 0.75,
+          "true_positives": 34,
+          "false_positives": 14,
+          "false_negatives": 107,
+          "precision": 0.7083333333333334,
+          "recall": 0.24113475177304963,
+          "f1": 0.35978835978835977,
+          "detections": 48
+        },
+        {
+          "confidence": 0.8,
+          "true_positives": 26,
+          "false_positives": 9,
+          "false_negatives": 115,
+          "precision": 0.7428571428571429,
+          "recall": 0.18439716312056736,
+          "f1": 0.2954545454545454,
+          "detections": 35
+        },
+        {
+          "confidence": 0.85,
+          "true_positives": 15,
+          "false_positives": 5,
+          "false_negatives": 126,
+          "precision": 0.75,
+          "recall": 0.10638297872340426,
+          "f1": 0.18633540372670807,
+          "detections": 20
+        },
+        {
+          "confidence": 0.9,
+          "true_positives": 1,
+          "false_positives": 0,
+          "false_negatives": 140,
+          "precision": 1.0,
+          "recall": 0.0070921985815602835,
+          "f1": 0.014084507042253521,
+          "detections": 1
+        },
+        {
+          "confidence": 0.95,
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 141,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "detections": 0
+        },
+        {
+          "confidence": 1.0,
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 141,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "detections": 0
+        }
+      ],
+      "best_f1": {
+        "confidence": 0.55,
+        "true_positives": 55,
+        "false_positives": 37,
+        "false_negatives": 86,
+        "precision": 0.5978260869565217,
+        "recall": 0.3900709219858156,
+        "f1": 0.4721030042918455,
+        "detections": 92
+      },
+      "at_current_interface_confidence_0_25": {
+        "confidence": 0.5,
+        "true_positives": 56,
+        "false_positives": 44,
+        "false_negatives": 85,
+        "precision": 0.56,
+        "recall": 0.3971631205673759,
+        "f1": 0.4647302904564316,
+        "detections": 100
+      }
+    }
+  }
+}

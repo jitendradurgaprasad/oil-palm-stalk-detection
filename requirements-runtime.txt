@@ -1,0 +1,4 @@
+# setup_project.bat installs CPU-only PyTorch first.
+torch==2.11.0
+ultralytics==8.4.34
+Pillow>=10,<13

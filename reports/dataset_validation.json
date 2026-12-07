@@ -1,0 +1,54 @@
+{
+  "dataset_yaml": "C:\\Users\\M jitendra\\OneDrive\\Desktop\\palm_fruits_4\\dataset\\data.yaml",
+  "class_names": {
+    "0": "stalk"
+  },
+  "splits": {
+    "train": {
+      "images": 227,
+      "manifest_entries": 227,
+      "absolute_paths": 0,
+      "relative_paths": 227,
+      "valid_paths": 227,
+      "missing_paths": 0,
+      "label_files": 227,
+      "annotated_label_files": 223,
+      "empty_label_files": 4,
+      "missing_labels": 0,
+      "orphan_labels": 0,
+      "invalid_annotation_lines_or_files": 0,
+      "objects": 1717
+    },
+    "val": {
+      "images": 25,
+      "manifest_entries": 25,
+      "absolute_paths": 0,
+      "relative_paths": 25,
+      "valid_paths": 25,
+      "missing_paths": 0,
+      "label_files": 25,
+      "annotated_label_files": 25,
+      "empty_label_files": 0,
+      "missing_labels": 0,
+      "orphan_labels": 0,
+      "invalid_annotation_lines_or_files": 0,
+      "objects": 190
+    },
+    "test": {
+      "images": 13,
+      "manifest_entries": 13,
+      "absolute_paths": 0,
+      "relative_paths": 13,
+      "valid_paths": 13,
+      "missing_paths": 0,
+      "label_files": 13,
+      "annotated_label_files": 13,
+      "empty_label_files": 0,
+      "missing_labels": 0,
+      "orphan_labels": 0,
+      "invalid_annotation_lines_or_files": 0,
+      "objects": 141
+    }
+  },
+  "errors": []
+}

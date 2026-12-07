@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>Palm Stalk Detector</title>
+  <style>
+    :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#1d2b24;background:#f5f7f4;font-synthesis:none;text-rendering:optimizeLegibility;--green:#28784d;--dark:#174a32;--line:#e1e8e1;--muted:#718078;--panel:#fff}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh}.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:16px;position:sticky;top:0;z-index:5}.menu-button{border:1px solid var(--line);background:#fff;color:#263a2e;width:38px;height:36px;border-radius:9px;font-size:20px;cursor:pointer}.brand{font-weight:750;letter-spacing:-.02em}.brand-mark{color:var(--green);margin-right:7px}.status{margin-left:auto;color:var(--muted);font-size:13px;display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#31a56b}.dot.offline{background:#d89439}.wrap{max-width:1180px;margin:0 auto;padding:54px 28px 70px}.intro{margin-bottom:30px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:750}.intro h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;margin:10px 0 8px}.intro p{color:var(--muted);margin:0;font-size:16px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:22px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:410px;box-shadow:0 8px 24px #18321c08}.card-head{display:flex;align-items:center;gap:11px;margin-bottom:18px}.step{height:30px;width:30px;border-radius:9px;display:grid;place-items:center;background:#e7f3eb;color:var(--green);font-weight:750}.card h2{font-size:18px;margin:0;letter-spacing:-.02em}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}.control label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:7px}.control select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#1d2b24}.confidence-row{display:flex;align-items:center;gap:10px}.confidence-row input{width:100%;accent-color:var(--green)}.confidence-value{min-width:42px;text-align:right;font-weight:700;color:var(--dark)}.drop{height:220px;border:1.5px dashed #b9c9bd;border-radius:14px;background:#fafcf9;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:16px;cursor:pointer;overflow:hidden}.drop:hover,.drop.drag{border-color:var(--green);background:#f2f8f3}.drop-icon{font-size:34px;margin-bottom:10px}.drop strong{font-size:15px}.drop small{color:var(--muted);margin-top:6px}.drop img{max-width:100%;max-height:190px;object-fit:contain;border-radius:9px}.hidden{display:none!important}.file-meta{font-size:12px;color:var(--muted);margin:10px 2px 0;min-height:16px}.button{border:0;border-radius:10px;background:var(--green);color:white;padding:12px 16px;font-size:14px;font-weight:700;cursor:pointer;width:100%;margin-top:13px}.button:hover{background:var(--dark)}.button:disabled{opacity:.48;cursor:not-allowed}.result-slot{height:275px;border-radius:14px;background:#f7f9f6;border:1px solid #edf0eb;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}.result-slot img{width:100%;height:100%;object-fit:contain}.empty{color:#94a099;text-align:center;padding:20px}.empty .drop-icon{opacity:.65}.result-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:14px;min-height:48px}.count-label{font-size:13px;color:var(--muted)}.count{font-size:26px;font-weight:800;color:var(--dark);line-height:1.1}.error{margin-top:10px;border-radius:9px;padding:11px 13px;color:#8d342f;background:#fff0ef;font-size:13px}.loading{color:var(--green);font-size:14px}.menu-backdrop{position:fixed;inset:64px 0 0;background:#17241d55;z-index:8;opacity:0;pointer-events:none;transition:opacity .2s}.menu{position:fixed;z-index:9;inset:64px auto 0 0;width:min(330px,88vw);background:#fff;border-right:1px solid var(--line);box-shadow:10px 10px 30px #1112;padding:22px 16px;transform:translateX(-105%);transition:transform .22s;overflow:auto}.menu.open{transform:translateX(0)}.menu-backdrop.open{opacity:1;pointer-events:auto}.menu h2{font-size:18px;margin:2px 8px 4px}.menu p{font-size:12px;color:var(--muted);margin:0 8px 18px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;text-align:left;padding:12px;border-radius:9px;color:#35473b;font-weight:600;cursor:pointer}.nav button:hover,.nav button.active{background:#eaf4ed;color:var(--dark)}.content{max-width:1050px;margin:0 auto;padding:38px 28px 70px}.content h1{font-size:32px;letter-spacing:-.035em;margin:0 0 8px}.content .lead{color:var(--muted);margin:0 0 24px}.info-card{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin:16px 0}.info-card h2{margin:0 0 14px;font-size:18px}.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}.stat{border:1px solid var(--line);padding:15px;border-radius:11px}.stat span{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.stat strong{font-size:20px}.table{width:100%;border-collapse:collapse;font-size:14px}.table th,.table td{text-align:left;border-bottom:1px solid var(--line);padding:11px 9px}.table th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.05em}.note{background:#eef5ef;border-radius:10px;padding:13px 15px;color:#3b5945;font-size:14px;margin-top:12px}.code{display:block;background:#f2f4f1;padding:12px;border-radius:8px;overflow:auto;font:13px Consolas,monospace;margin:8px 0}.preview{width:min(100%,700px);border:1px solid var(--line);border-radius:12px;margin:10px 0}.select{padding:9px;border:1px solid var(--line);border-radius:8px;background:white;min-width:150px}.link{color:var(--green)}footer{max-width:1180px;margin:0 auto;padding:20px 28px 30px;color:#89948c;font-size:12px;border-top:1px solid var(--line)}
+    .loop-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:18px}.loop-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0}.loop-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.loop-controls .control{flex:1;min-width:155px}.loop-file{display:block;border:1.5px dashed #b9c9bd;border-radius:12px;background:#fafcf9;padding:20px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}.loop-file:hover,.loop-file.drag{border-color:var(--green);background:#eaf4ed}.loop-canvas-wrap{min-height:260px;background:#f6f8f5;border:1px solid var(--line);border-radius:12px;display:flex;justify-content:center;align-items:center;overflow:hidden;padding:8px}.loop-canvas{display:block;max-width:100%;max-height:62vh;width:auto;height:auto;touch-action:none;cursor:crosshair}.loop-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.loop-toolbar .button{width:auto;margin:0;padding:10px 12px}.button.secondary{background:#edf3ee;color:#244c35}.button.secondary:hover{background:#dfece2}.button.danger{background:#fff0ef;color:#8d342f}.loop-list{max-height:205px;overflow:auto;display:grid;gap:5px;margin-top:10px}.loop-list button{border:1px solid var(--line);border-radius:8px;background:#fff;text-align:left;padding:8px 10px;color:#35473b;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.loop-list button.active{border-color:var(--green);background:#eef6f0}.loop-list button.saved:after{content:" · saved";color:var(--green);font-size:11px;font-weight:700}.loop-status{font-size:13px;color:var(--muted);margin:10px 0;line-height:1.5}.loop-count{font-size:22px;font-weight:800;color:var(--dark)}.loop-log{background:#18221b;color:#dbebde;border-radius:9px;padding:12px;max-height:230px;overflow:auto;white-space:pre-wrap;font:12px/1.5 Consolas,monospace}.loop-help{font-size:12px;color:var(--muted);line-height:1.5}.loop-selected{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);margin:10px 2px}
+    @media(max-width:760px){.wrap{padding:32px 16px 42px}.columns{grid-template-columns:1fr;gap:14px}.card{min-height:0;padding:17px}.drop,.result-slot{height:250px}.content{padding:28px 16px}.topbar{padding:0 14px}.loop-layout{grid-template-columns:1fr}.loop-canvas{max-height:55vh}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-button" id="menuButton" aria-label="Open project menu" aria-expanded="false">☰</button>
+    <div class="brand"><span class="brand-mark">●</span>Palm Stalk Detector</div>
+    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Local app</span></div>
+  </header>
+  <div class="menu-backdrop" id="backdrop"></div>
+  <aside class="menu" id="menu" aria-label="Project menu">
+    <h2>Project menu</h2>
+    <p>Information and developer tools</p>
+    <nav class="nav" id="navigation">
+      <button class="active" data-page="testing">Image testing</button>
+      <button data-page="overview">Project overview</button>
+      <button data-page="evaluation">Model &amp; evaluation</button>
+      <button data-page="dataset">Dataset inspection</button>
+      <button data-page="humanLoop">Human-in-the-loop</button>
+      <button data-page="developer">Developer information</button>
+    </nav>
+  </aside>
+
+  <main id="testingPage">
+    <div class="wrap">
+      <section class="intro">
+        <div class="eyebrow">Oil palm · Local image testing</div>
+        <h1>Find and count stalks.</h1>
+        <p>Choose a palm image to see the detected stalks and their count.</p>
+      </section>
+      <section class="columns">
+        <article class="card">
+          <div class="card-head"><div class="step">1</div><h2>Upload image</h2></div>
+          <div class="controls">
+            <div class="control"><label for="modelSelect">Detection model</label><select id="modelSelect"><option value="baseline_v2">Baseline V2</option><option value="baseline_v3">Baseline V3</option><option value="yolov8m">YOLOv8m</option></select></div>
+            <div class="control"><label for="confidenceSlider">Confidence threshold</label><div class="confidence-row"><input id="confidenceSlider" type="range" min="5" max="90" step="1" value="25"><output id="confidenceValue" class="confidence-value">25%</output></div></div>
+          </div>
+          <label class="drop" id="dropZone" for="fileInput">
+            <span id="uploadPrompt"><span class="drop-icon">＋</span><strong>Choose or drop a palm image</strong><small>JPG, PNG, or WEBP · up to 25 MB</small></span>
+            <img id="inputPreview" class="hidden" alt="Selected palm image">
+          </label>
+          <input id="fileInput" class="hidden" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+          <div class="file-meta" id="fileMeta">Your image stays on this computer.</div>
+          <button class="button" id="detectButton" disabled>Detect stalks</button>
+          <div class="error hidden" id="errorBox"></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div class="step">2</div><h2>Detection result</h2></div>
+          <div class="result-slot" id="resultSlot">
+            <div class="empty" id="resultEmpty"><div class="drop-icon">🌴</div>Annotated image will appear here</div>
+            <img id="resultImage" class="hidden" alt="Image with detected stalks">
+          </div>
+          <div class="result-bottom"><div><div class="count-label">Stalks detected</div><div class="count" id="countValue">—</div></div><a class="link hidden" id="downloadLink" download="palm_stalk_result.jpg">Download image</a></div>
+        </article>
+      </section>
+    </div>
+  </main>
+  <main id="infoPage" class="content hidden"></main>
+  <footer>Runs locally on this computer · CPU inference</footer>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const dropZone = document.getElementById("dropZone");
+    const inputPreview = document.getElementById("inputPreview");
+    const uploadPrompt = document.getElementById("uploadPrompt");
+    const detectButton = document.getElementById("detectButton");
+    const errorBox = document.getElementById("errorBox");
+    const resultImage = document.getElementById("resultImage");
+    const resultEmpty = document.getElementById("resultEmpty");
+    const countValue = document.getElementById("countValue");
+    const downloadLink = document.getElementById("downloadLink");
+    const modelSelect = document.getElementById("modelSelect");
+    const confidenceSlider = document.getElementById("confidenceSlider");
+    const confidenceValue = document.getElementById("confidenceValue");
+    const menu = document.getElementById("menu");
+    const backdrop = document.getElementById("backdrop");
+    let selectedFile = null;
+    let localInfo = null;
+    let loopQueue = [];
+    let loopIndex = 0;
+    let loopBoxes = [];
+    let loopImage = null;
+    let loopDrag = null;
+    let loopSelected = -1;
+    let loopUndo = [];
+    let loopStatusTimer = null;
+
+    confidenceSlider.addEventListener("input", () => { confidenceValue.value = `${confidenceSlider.value}%`; confidenceValue.textContent = confidenceValue.value; });
+
+    function showMenu(open) {
+      menu.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+      document.getElementById("menuButton").setAttribute("aria-expanded", String(open));
+    }
+    document.getElementById("menuButton").addEventListener("click", () => showMenu(!menu.classList.contains("open")));
+    backdrop.addEventListener("click", () => showMenu(false));
+
+    function resetResult() {
+      resultImage.src = "";
+      resultImage.classList.add("hidden");
+      resultEmpty.classList.remove("hidden");
+      countValue.textContent = "—";
+      downloadLink.classList.add("hidden");
+      errorBox.classList.add("hidden");
+      errorBox.textContent = "";
+    }
+
+    function setFile(file) {
+      if (!file) return;
+      const allowed = ["image/jpeg", "image/png", "image/webp"];
+      const extension = file.name.split(".").pop().toLowerCase();
+      if (!allowed.includes(file.type) && !["jpg", "jpeg", "png", "webp"].includes(extension)) {
+        errorBox.textContent = "Use a JPG, PNG, or WEBP image.";
+        errorBox.classList.remove("hidden");
+        return;
+      }
+      if (file.size > 25 * 1024 * 1024) {
+        errorBox.textContent = "Choose an image smaller than 25 MB.";
+        errorBox.classList.remove("hidden");
+        return;
+      }
+      selectedFile = file;
+      resetResult();
+      const previewUrl = URL.createObjectURL(file);
+      inputPreview.onload = () => URL.revokeObjectURL(previewUrl);
+      inputPreview.src = previewUrl;
+      inputPreview.classList.remove("hidden");
+      uploadPrompt.classList.add("hidden");
+      document.getElementById("fileMeta").textContent = file.name;
+      detectButton.disabled = false;
+    }
+
+    fileInput.addEventListener("change", () => setFile(fileInput.files[0]));
+    for (const eventName of ["dragenter", "dragover"]) {
+      dropZone.addEventListener(eventName, event => { event.preventDefault(); dropZone.classList.add("drag"); });
+    }
+    for (const eventName of ["dragleave", "drop"]) {
+      dropZone.addEventListener(eventName, event => { event.preventDefault(); dropZone.classList.remove("drag"); });
+    }
+    dropZone.addEventListener("drop", event => setFile(event.dataTransfer.files[0]));
+
+    detectButton.addEventListener("click", async () => {
+      if (!selectedFile) return;
+      detectButton.disabled = true;
+      detectButton.textContent = "Detecting…";
+      errorBox.classList.add("hidden");
+      try {
+        const mime = selectedFile.type || ({jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp"}[selectedFile.name.split(".").pop().toLowerCase()]);
+        const response = await fetch("/api/detect", {method:"POST", headers:{"Content-Type":mime,"X-Model":modelSelect.value,"X-Confidence":String(Number(confidenceSlider.value)/100)}, body:selectedFile});
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || `Detection failed (${response.status}).`);
+        resultImage.src = result.image;
+        resultImage.classList.remove("hidden");
+        resultEmpty.classList.add("hidden");
+        countValue.textContent = result.count;
+        downloadLink.href = result.image;
+        downloadLink.classList.remove("hidden");
+        document.getElementById("fileMeta").textContent = `${selectedFile.name} · ${result.model} · ${Math.round(result.confidence*100)}% confidence · ${(result.inference_ms / 1000).toFixed(2)} s`;
+      } catch (error) {
+        errorBox.textContent = error.message || "Could not connect to the local detector. Restart run_project.bat and reload this page.";
+        errorBox.classList.remove("hidden");
+      } finally {
+        detectButton.disabled = false;
+        detectButton.textContent = "Detect stalks";
+      }
+    });
+
+    const esc = value => String(value ?? "—").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]));
+    const fixed = value => typeof value === "number" ? value.toFixed(3) : "—";
+    function metricCards(report) {
+      const metrics = [["Precision","precision"],["Recall","recall"],["F1","f1"],["mAP@50","map50"],["mAP@50–95","map50_95"]];
+      return `<div class="info-grid">${metrics.map(([label,key])=>`<div class="stat"><span>${label}</span><strong>${fixed(report?.[key])}</strong></div>`).join("")}</div>`;
+    }
+    function projectPage() {
+      const splits = localInfo?.dataset?.splits || {};
+      const model = localInfo?.model || {};
+      return `<h1>Project overview</h1><p class="lead">Oil palm stalk detection with a locally hosted YOLO26n model.</p>
+        <section class="info-card"><h2>Available image testing models</h2><div class="info-grid">${(localInfo?.models || []).map(item=>`<div class="stat"><span>${esc(item.name)}</span><strong>${item.available ? "Available" : "Checkpoint missing"}</strong></div>`).join("")}</div><p>Inference device: CPU · Confidence threshold can be selected on the testing screen.</p></section>
+        <section class="info-card"><h2>Dataset splits</h2><table class="table"><thead><tr><th>Split</th><th>Images</th><th>Annotated stalks</th></tr></thead><tbody>${Object.entries(splits).map(([name,item])=>`<tr><td>${esc(name)}</td><td>${esc(item.images)}</td><td>${esc(item.objects)}</td></tr>`).join("") || "<tr><td colspan='3'>Dataset validation report is not available.</td></tr>"}</tbody></table></section>
+        <div class="note">Keep test images separate from training and model selection. The local interface never adds uploaded images to the dataset.</div>`;
+    }
+    function evaluationPage() {
+      const reports = localInfo?.evaluation || {};
+      const latest = reports.baseline_v2_updated_test || {};
+      const validation = reports.latest_validation || {};
+      const previous = reports.previous_test || {};
+      const yolov8mVal = reports.yolov8m_val || {};
+      const yolov8mTest = reports.yolov8m_test || {};
+      const render = (title, report, extra=false) => `<section class="info-card"><h2>${title}</h2>${report.precision !== undefined ? metricCards(report) : `<p class="lead">No report available.</p>`}${extra ? `<p>Images: ${esc(report.images)} · False positives: ${esc(report.false_positives)} · False negatives: ${esc(report.false_negatives)} · Inference: ${esc(report.inference_time_ms_per_image)} ms/image</p>` : ""}</section>`;
+      return `<h1>Model &amp; evaluation</h1><p class="lead">Detection metrics from saved project evaluation reports.</p>${render("YOLOv8m · Validation",yolov8mVal,true)}${render("YOLOv8m · Held-out test",yolov8mTest,true)}${render("Baseline V2 · Updated test set",latest,true)}${render("Latest validation evaluation",validation,true)}${render("Previous test evaluation",previous,true)}<div class="note">Precision, recall, F1 and mAP are evaluated against labeled boxes. Test metrics are estimates for this test set; keep it held out from tuning.</div>`;
+    }
+    function datasetPage() {
+      const d = localInfo?.dataset || {};
+      const splits = d.previews || {};
+      return `<h1>Dataset inspection</h1><p class="lead">Dataset paths, validation status, and annotation previews.</p>
+        <section class="info-card"><h2>Dataset layout</h2><p>Configuration: <code>${esc(d.data_yaml)}</code></p><p>Class 0: stalk</p><table class="table"><thead><tr><th>Split</th><th>Images</th><th>Objects</th></tr></thead><tbody>${Object.entries(d.splits || {}).map(([name,item])=>`<tr><td>${esc(name)}</td><td>${esc(item.images)}</td><td>${esc(item.objects)}</td></tr>`).join("")}</tbody></table>${(d.errors || []).length ? `<div class="error">${d.errors.map(esc).join("<br>")}</div>` : `<div class="note">Latest dataset validation report has no errors.</div>`}</section>
+        <section class="info-card"><h2>Ground-truth preview</h2><label for="previewSplit">Split </label><select id="previewSplit" class="select"><option value="train">Train</option><option value="val">Validation</option><option value="test">Test</option></select> <select id="previewFile" class="select"></select><div id="previewArea"></div></section>`;
+    }
+    function developerPage() {
+      const d = localInfo?.developer || {};
+      return `<h1>Developer information</h1><p class="lead">Training, evaluation, and local runtime details.</p><section class="info-card"><h2>Runtime</h2><p>${esc(d.runtime)}</p><p>Reports: <code>${esc(d.reports_directory)}</code> · Training runs: <code>${esc(d.training_runs_directory)}</code></p><p>Image testing runs the selected model on CPU. The app server listens only on this computer at <code>127.0.0.1</code>.</p></section>
+        <section class="info-card"><h2>GPU training</h2><p>Training is separate from image testing and runs on the development GPU in <code>${esc(d.training_environment)}</code>.</p><p>Script: <code>${esc(d.training_script)}</code></p><code class="code">${esc(d.training_command)}</code><p>Training and evaluation commands require their dependencies to be installed. They are not needed for ordinary image testing.</p></section>
+        <section class="info-card"><h2>Evaluation commands</h2><code class="code">${esc(d.validation_command)}</code><code class="code">${esc(d.test_command)}</code><p>Run validation while tuning. Run the held-out test evaluation only when model selection is complete.</p></section>
+        <section class="info-card"><h2>Offline use</h2><p>Once Python packages and both model checkpoints are present, starting the local interface and detecting images does not need internet access. The first setup may need internet to download Python packages if they are not already installed.</p></section>`;
+    }
+    function humanLoopPage() {
+      return `<h1>Human-in-the-loop</h1><p class="lead">Review YOLOv8m predictions, correct the stalk boxes, save ground-truth labels, and fine-tune the model in repeatable cycles.</p>
+        <div class="note">Your corrected images are saved separately under <code>human_loop/</code>. Fine-tuning uses the original training split plus only the images you save here, checks progress on validation, and never uses the held-out test split.</div>
+        <div class="loop-layout">
+          <section class="loop-card">
+            <div class="loop-controls">
+              <div class="control"><label for="loopModel">Prediction model</label><select id="loopModel" class="select"><option value="yolov8m">YOLOv8m · trained</option></select></div>
+              <div class="control"><label for="loopConfidence">Confidence <output id="loopConfidenceValue">25%</output></label><input id="loopConfidence" type="range" min="5" max="90" step="1" value="25" style="width:100%;accent-color:var(--green)"></div>
+            </div>
+            <label id="loopDropZone" class="loop-file" for="loopFileInput"><strong>Choose or drop review images</strong><br><span class="loop-help">Select or drop up to 30 JPG, PNG, or WEBP images. Each image can be up to 25 MB.</span></label>
+            <input id="loopFileInput" class="hidden" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple>
+            <div class="loop-selected"><span id="loopCurrentName">No image selected</span><span id="loopQueuePosition">0 / 0</span></div>
+            <div class="loop-canvas-wrap"><canvas id="loopCanvas" class="loop-canvas"></canvas><div id="loopCanvasEmpty" class="empty">Choose images to start reviewing</div></div>
+            <div class="loop-selected"><span id="loopBoxCount">0 boxes</span><span id="loopSelectedLabel">Click a box to select it</span></div>
+            <div class="loop-toolbar">
+              <button class="button" id="loopDetectButton" disabled>Run detection</button>
+              <button class="button secondary" id="loopUndoButton" disabled>Undo</button>
+              <button class="button danger" id="loopDeleteButton" disabled>Delete selected</button>
+              <button class="button secondary" id="loopClearButton" disabled>Clear boxes</button>
+            </div>
+            <div class="loop-toolbar">
+              <button class="button secondary" id="loopPrevButton" disabled>Previous</button>
+              <button class="button" id="loopSaveButton" disabled>Save corrected &amp; next</button>
+              <button class="button secondary" id="loopNextButton" disabled>Next / skip</button>
+            </div>
+            <p class="loop-help">Drag inside a box to move it. Drag its lower-right handle to resize. Drag on empty image space to add a missed stalk. Select a box and delete it to remove a false detection.</p>
+            <div id="loopMessage" class="loop-status" aria-live="polite">Nothing is added to training until you save a reviewed image.</div>
+            <div id="loopError" class="error hidden"></div>
+            <div class="loop-list" id="loopQueueList"></div>
+          </section>
+          <aside>
+            <section class="loop-card">
+              <h2>Reviewed set</h2>
+              <div class="loop-count" id="loopReviewedCount">0</div>
+              <p class="loop-help">Saved image-label pairs waiting for a training cycle.</p>
+              <button class="button" id="loopTrainButton" disabled>Fine-tune with reviewed set</button>
+              <div class="loop-status" id="loopTrainingState">Training status will appear here.</div>
+              <div class="loop-log hidden" id="loopTrainingLog"></div>
+            </section>
+            <section class="loop-card">
+              <h2>Editing rules</h2>
+              <p class="loop-help">Boxes you keep or draw are labeled as class <strong>stalk</strong>. Deleting a box removes that prediction. Save each image after checking all visible stalks.</p>
+              <p class="loop-help">An empty label file is saved if you remove all boxes. Save only when that image truly contains no stalks; this teaches the detector what not to detect.</p>
+              <div class="note">Original <code>dataset/test</code> images and labels are not changed or included in loop training.</div>
+              <p class="loop-help" id="loopSetupHint"></p>
+            </section>
+          </aside>
+        </div>`;
+    }
+    const pages = {overview:projectPage,evaluation:evaluationPage,dataset:datasetPage,developer:developerPage,humanLoop:humanLoopPage};
+    function navigate(page) {
+      document.getElementById("testingPage").classList.toggle("hidden", page !== "testing");
+      const infoPage = document.getElementById("infoPage");
+      infoPage.classList.toggle("hidden", page === "testing");
+      document.querySelectorAll("#navigation button").forEach(button => button.classList.toggle("active", button.dataset.page === page));
+      if (page !== "testing") {
+        infoPage.innerHTML = (pages[page] || projectPage)();
+        if (page === "dataset") setupPreviews();
+        if (page === "humanLoop") setupHumanLoop();
+      }
+      showMenu(false);
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    document.querySelectorAll("#navigation button").forEach(button => button.addEventListener("click", () => navigate(button.dataset.page)));
+    function setupPreviews() {
+      const splitSelect = document.getElementById("previewSplit");
+      const fileSelect = document.getElementById("previewFile");
+      const area = document.getElementById("previewArea");
+      if (!splitSelect || !fileSelect) return;
+      const update = () => {
+        const files = localInfo?.dataset?.previews?.[splitSelect.value] || [];
+        fileSelect.innerHTML = files.map(file => `<option value="${esc(file)}">${esc(file)}</option>`).join("") || "<option value=''>No previews found</option>";
+        showPreview();
+      };
+      const showPreview = () => {
+        const file = fileSelect.value;
+        area.innerHTML = file ? `<img class="preview" alt="Ground-truth annotation preview" src="/api/preview/${splitSelect.value}/${encodeURIComponent(file)}">` : "";
+      };
+      splitSelect.addEventListener("change", update);
+      fileSelect.addEventListener("change", showPreview);
+      update();
+    }
+
+    let loopObjectUrl = null;
+    const loopEsc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]));
+    function loopDataUrl(file) {
+      return new Promise((resolve,reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error(`Could not read ${file.name}.`));
+        reader.readAsDataURL(file);
+      });
+    }
+    function loopCurrent() { return loopQueue[loopIndex] || null; }
+    function loopRemember() {
+      if (loopQueue[loopIndex]) loopQueue[loopIndex].boxes = loopBoxes.map(box => ({...box}));
+    }
+    function loopRenderQueue() {
+      const list = document.getElementById("loopQueueList");
+      if (!list) return;
+      list.innerHTML = loopQueue.map((item,index) => `<button type="button" class="${index===loopIndex?"active ":""}${item.reviewed?"saved":""}" data-loop-index="${index}">${loopEsc(item.file.name)}</button>`).join("");
+      list.querySelectorAll("button[data-loop-index]").forEach(button => button.addEventListener("click", () => selectLoopImage(Number(button.dataset.loopIndex))));
+      const item = loopCurrent();
+      document.getElementById("loopCurrentName").textContent = item?.file.name || "No image selected";
+      document.getElementById("loopQueuePosition").textContent = loopQueue.length ? `${loopIndex+1} / ${loopQueue.length}` : "0 / 0";
+      for (const id of ["loopDetectButton","loopSaveButton","loopNextButton","loopPrevButton","loopClearButton"]) document.getElementById(id).disabled = !item;
+      document.getElementById("loopPrevButton").disabled = !item || loopIndex===0;
+      document.getElementById("loopNextButton").disabled = !item || loopIndex>=loopQueue.length-1;
+      document.getElementById("loopDeleteButton").disabled = !item || loopSelected<0;
+      document.getElementById("loopUndoButton").disabled = !item || !loopUndo.length;
+      document.getElementById("loopClearButton").disabled = !item || !loopBoxes.length;
+      document.getElementById("loopBoxCount").textContent = `${loopBoxes.length} ${loopBoxes.length===1?"box":"boxes"}`;
+      document.getElementById("loopSelectedLabel").textContent = loopSelected>=0?`Box ${loopSelected+1} selected`:"Click a box to select it";
+      paintLoopCanvas();
+    }
+    function paintLoopCanvas() {
+      const canvas = document.getElementById("loopCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const empty = document.getElementById("loopCanvasEmpty");
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      if (!loopImage || !canvas.width || !canvas.height) { empty.classList.remove("hidden"); return; }
+      empty.classList.add("hidden");
+      ctx.drawImage(loopImage,0,0,canvas.width,canvas.height);
+      const stroke = Math.max(3,canvas.width/300);
+      loopBoxes.forEach((box,index) => {
+        const x=Math.min(box.x1,box.x2), y=Math.min(box.y1,box.y2), w=Math.abs(box.x2-box.x1), h=Math.abs(box.y2-box.y1);
+        ctx.lineWidth=stroke; ctx.strokeStyle=index===loopSelected?"#ffe45c":"#20c46b"; ctx.fillStyle=index===loopSelected?"#ffe45c":"#20c46b";
+        ctx.strokeRect(x,y,w,h);
+        if(index===loopSelected){const handle=Math.max(8,canvas.width/90);ctx.fillRect(x+w-handle/2,y+h-handle/2,handle,handle);}
+      });
+    }
+    function loopPoint(event) {
+      const canvas=document.getElementById("loopCanvas"), rect=canvas.getBoundingClientRect();
+      return {x:(event.clientX-rect.left)*canvas.width/rect.width,y:(event.clientY-rect.top)*canvas.height/rect.height,scale:canvas.width/rect.width};
+    }
+    function setupLoopCanvas() {
+      const canvas=document.getElementById("loopCanvas");
+      canvas.addEventListener("pointerdown",event=>{
+        if(!loopImage)return;
+        const p=loopPoint(event); let hit=-1, mode="add";
+        const tolerance=14*p.scale;
+        for(let i=loopBoxes.length-1;i>=0;i--){const b=loopBoxes[i],x1=Math.min(b.x1,b.x2),x2=Math.max(b.x1,b.x2),y1=Math.min(b.y1,b.y2),y2=Math.max(b.y1,b.y2);
+          if(Math.abs(p.x-x2)<=tolerance&&Math.abs(p.y-y2)<=tolerance){hit=i;mode="resize";break;}
+          if(p.x>=x1&&p.x<=x2&&p.y>=y1&&p.y<=y2){hit=i;mode="move";break;}}
+        loopUndo.push(loopBoxes.map(box=>({...box}))); if(loopUndo.length>20)loopUndo.shift();
+        if(hit>=0){loopSelected=hit;const b=loopBoxes[hit];loopDrag={mode,start:p,box:{...b}};}
+        else{loopSelected=loopBoxes.length;loopBoxes.push({x1:p.x,y1:p.y,x2:p.x,y2:p.y});loopDrag={mode:"add",start:p,box:null};}
+        canvas.setPointerCapture(event.pointerId);loopRemember();loopRenderQueue();
+      });
+      canvas.addEventListener("pointermove",event=>{
+        if(!loopDrag)return;const p=loopPoint(event),d=loopDrag;
+        if(d.mode==="add"){const b=loopBoxes[loopSelected];b.x2=p.x;b.y2=p.y;}
+        if(d.mode==="resize"){const b=loopBoxes[loopSelected];b.x2=Math.max(0,Math.min(canvas.width,p.x));b.y2=Math.max(0,Math.min(canvas.height,p.y));}
+        if(d.mode==="move"){const b=loopBoxes[loopSelected],dx=p.x-d.start.x,dy=p.y-d.start.y,w=d.box.x2-d.box.x1,h=d.box.y2-d.box.y1;let x=d.box.x1+dx,y=d.box.y1+dy;x=Math.max(0,Math.min(canvas.width-w,x));y=Math.max(0,Math.min(canvas.height-h,y));b.x1=x;b.y1=y;b.x2=x+w;b.y2=y+h;}
+        loopRemember();loopRenderQueue();
+      });
+      const end=()=>{if(!loopDrag)return;const b=loopBoxes[loopSelected];if(loopDrag.mode==="add"&&b&&Math.abs(b.x2-b.x1)<4&&Math.abs(b.y2-b.y1)<4){loopBoxes.splice(loopSelected,1);loopSelected=-1;}else if(b){const x1=Math.min(b.x1,b.x2),x2=Math.max(b.x1,b.x2),y1=Math.min(b.y1,b.y2),y2=Math.max(b.y1,b.y2);b.x1=x1;b.x2=x2;b.y1=y1;b.y2=y2;}loopDrag=null;loopRemember();loopRenderQueue();};
+      canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);
+    }
+    async function selectLoopImage(index,runDetection=true) {
+      if(index<0||index>=loopQueue.length)return;
+      loopRemember();loopIndex=index;loopBoxes=loopQueue[index].boxes?loopQueue[index].boxes.map(box=>({...box})):[];loopSelected=-1;loopUndo=[];loopImage=null;
+      if(loopObjectUrl)URL.revokeObjectURL(loopObjectUrl);
+      const item=loopQueue[index];loopObjectUrl=URL.createObjectURL(item.file);const image=new Image();
+      image.onload=async()=>{loopImage=image;const canvas=document.getElementById("loopCanvas");canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;loopRenderQueue();if(runDetection&&item.boxes===null)await detectLoopCurrent();};
+      image.onerror=()=>showLoopError("This image could not be opened.");image.src=loopObjectUrl;
+      document.getElementById("loopMessage").textContent="Loading image and checking for stalks…";loopRenderQueue();
+    }
+    function showLoopError(message) {const box=document.getElementById("loopError");if(!box)return;box.textContent=message;box.classList.remove("hidden");}
+    async function detectLoopCurrent() {
+      const item=loopCurrent();if(!item)return;
+      const button=document.getElementById("loopDetectButton");button.disabled=true;button.textContent="Detecting…";document.getElementById("loopError").classList.add("hidden");
+      try {
+        const image=await loopDataUrl(item.file);
+        const response=await fetch("/api/loop/detect",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image,filename:item.file.name,model:document.getElementById("loopModel").value,confidence:Number(document.getElementById("loopConfidence").value)/100})});
+        const result=await response.json();if(!response.ok)throw new Error(result.error||"Detection failed.");
+        loopBoxes=result.boxes||[];item.boxes=loopBoxes.map(box=>({...box}));item.detected=true;loopSelected=-1;
+        document.getElementById("loopMessage").textContent=`${result.count} predictions from ${result.model} · ${(result.inference_ms/1000).toFixed(2)} s. Edit every box, then save.`;loopRenderQueue();
+      } catch(error){showLoopError(error.message||"Could not run detection.");document.getElementById("loopMessage").textContent="You can still draw boxes manually, or retry detection.";}
+      finally{button.disabled=!loopCurrent();button.textContent="Run detection";}
+    }
+    async function saveLoopImage(moveNext=true) {
+      const item=loopCurrent();if(!item)return;
+      loopRemember();const button=document.getElementById("loopSaveButton");button.disabled=true;button.textContent="Saving…";document.getElementById("loopError").classList.add("hidden");
+      try{
+        const image=await loopDataUrl(item.file);
+        const response=await fetch("/api/loop/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image,filename:item.file.name,model:document.getElementById("loopModel").value,boxes:loopBoxes})});
+        const result=await response.json();if(!response.ok)throw new Error(result.error||"Could not save corrected labels.");
+        item.reviewed=true;item.savedPath=result.image;document.getElementById("loopMessage").textContent=`Saved ${result.image} with ${result.boxes} corrected stalk boxes. The original test split was not changed.`;
+        await refreshLoopStatus();loopRenderQueue();
+        if(moveNext&&loopIndex<loopQueue.length-1)await selectLoopImage(loopIndex+1,true);
+      }catch(error){showLoopError(error.message||"Could not save this correction.");}
+      finally{button.disabled=!loopCurrent();button.textContent="Save corrected & next";}
+    }
+    async function refreshLoopStatus() {
+      const response=await fetch("/api/loop/status");const status=await response.json();
+      const count=document.getElementById("loopReviewedCount");if(!count)return;
+      count.textContent=status.reviewed_count??0;
+      const running=status.state==="running";
+      const train=document.getElementById("loopTrainButton");train.disabled=running||!status.training_environment_available||!status.reviewed_count;
+      const model=document.getElementById("loopModel");
+      if(status.updated_model_available&&!model.querySelector('option[value="yolov8m_loop"]'))model.insertAdjacentHTML("beforeend",'<option value="yolov8m_loop">YOLOv8m · latest reviewed model</option>');
+      const state=document.getElementById("loopTrainingState");
+      const details=status.iteration?` · iteration ${status.iteration}`:"";
+      const metrics=status.metrics||{};const map50=metrics["metrics/mAP50(B)"];const valMetric=typeof map50==="number"?` Validation mAP@50: ${map50.toFixed(3)}.`:"";
+      state.textContent=running?`Training is running${details}. Progress and output are shown below.`:status.state==="complete"?`Latest cycle complete${details}.${valMetric} New predictions can use the updated model.`:status.state==="failed"?`Latest training cycle failed${details}. See the log below.`:status.reviewed_count?`${status.reviewed_count} reviewed image(s) ready for the next cycle.`:"Save corrected images to build a reviewed training set.";
+      const log=document.getElementById("loopTrainingLog");if(status.log_tail){log.textContent=status.log_tail;log.classList.remove("hidden");}else log.classList.add("hidden");
+      const hint=document.getElementById("loopSetupHint");hint.textContent=status.training_environment_available?"GPU training environment is available.":"To enable fine-tuning, run setup_training.bat once from the palm_fruits_4 folder. It installs this project's isolated GPU training environment.";
+      if(running&&!loopStatusTimer)loopStatusTimer=setInterval(async()=>{try{await refreshLoopStatus();}catch{}},4000);
+      if(!running&&loopStatusTimer){clearInterval(loopStatusTimer);loopStatusTimer=null;}
+      return status;
+    }
+    function setupHumanLoop() {
+      const input=document.getElementById("loopFileInput"),canvas=document.getElementById("loopCanvas");
+      setupLoopCanvas();
+      document.getElementById("loopConfidence").addEventListener("input",event=>document.getElementById("loopConfidenceValue").textContent=`${event.target.value}%`);
+      const addLoopFiles=async files=>{
+        if(files.length>30){showLoopError("Choose no more than 30 images at once.");return;}
+        const valid=files.filter(file=>file.size<=25*1024*1024&&(/\.(jpe?g|png|webp)$/i.test(file.name)||file.type.startsWith("image/")));
+        if(valid.length!==files.length)showLoopError("Some files were skipped. Use JPG, PNG, or WEBP images smaller than 25 MB each.");
+        if(loopQueue.length+valid.length>100){showLoopError("The review queue can hold up to 100 images. Save or remove a smaller batch first.");return;}
+        const firstAdded=loopQueue.length;loopQueue.push(...valid.map(file=>({file,boxes:null,reviewed:false,detected:false})));
+        if(!valid.length){loopRenderQueue();return;}await selectLoopImage(firstAdded,true);
+      };
+      input.addEventListener("change",async()=>{await addLoopFiles([...input.files]);input.value="";});
+      const dropZone=document.getElementById("loopDropZone");
+      dropZone.addEventListener("dragover",event=>{event.preventDefault();dropZone.classList.add("drag");});
+      dropZone.addEventListener("dragleave",event=>{if(!dropZone.contains(event.relatedTarget))dropZone.classList.remove("drag");});
+      dropZone.addEventListener("drop",async event=>{event.preventDefault();dropZone.classList.remove("drag");await addLoopFiles([...event.dataTransfer.files]);});
+      document.getElementById("loopDetectButton").addEventListener("click",detectLoopCurrent);
+      document.getElementById("loopSaveButton").addEventListener("click",()=>saveLoopImage(true));
+      document.getElementById("loopPrevButton").addEventListener("click",()=>selectLoopImage(loopIndex-1,true));
+      document.getElementById("loopNextButton").addEventListener("click",()=>selectLoopImage(loopIndex+1,true));
+      document.getElementById("loopDeleteButton").addEventListener("click",()=>{if(loopSelected<0)return;loopUndo.push(loopBoxes.map(box=>({...box})));loopBoxes.splice(loopSelected,1);loopSelected=-1;loopRemember();loopRenderQueue();});
+      document.getElementById("loopClearButton").addEventListener("click",()=>{if(!loopBoxes.length)return;loopUndo.push(loopBoxes.map(box=>({...box})));loopBoxes=[];loopSelected=-1;loopRemember();loopRenderQueue();});
+      document.getElementById("loopUndoButton").addEventListener("click",()=>{if(!loopUndo.length)return;loopBoxes=loopUndo.pop();loopSelected=-1;loopRemember();loopRenderQueue();});
+      document.getElementById("loopTrainButton").addEventListener("click",async()=>{
+        const button=document.getElementById("loopTrainButton");button.disabled=true;button.textContent="Starting training…";
+        try{const response=await fetch("/api/loop/train",{method:"POST"});const result=await response.json();if(!response.ok)throw new Error(result.error||"Could not start training.");await refreshLoopStatus();}
+        catch(error){showLoopError(error.message||"Could not start training.");await refreshLoopStatus();}
+        finally{button.textContent="Fine-tune with reviewed set";}
+      });
+      loopRenderQueue();if(loopQueue.length)selectLoopImage(loopIndex,false);refreshLoopStatus().catch(error=>showLoopError(error.message||"Could not read training status."));
+    }
+
+    fetch("/api/status").then(response => response.json()).then(status => {
+      if (!status.ready) throw new Error("model unavailable");
+      for (const model of status.models || []) {
+        const option = [...modelSelect.options].find(item => item.value === model.id);
+        if (option) { option.disabled = !model.available; if (!model.available) option.textContent += " (unavailable)"; }
+        else if (model.available) modelSelect.add(new Option(model.name, model.id));
+      }
+      document.getElementById("statusText").textContent = "Local · Models ready";
+    }).catch(() => {
+      document.getElementById("statusDot").classList.add("offline");
+      document.getElementById("statusText").textContent = "Model unavailable";
+    });
+    fetch("/api/info").then(response => response.json()).then(info => { localInfo = info; }).catch(() => {});
+  </script>
+</body>
+</html>

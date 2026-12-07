@@ -25,3 +25,15 @@ cvat_export/
 
 # Original source PDF
 Oilpalm project file 1.pdf
+
+# Training artifacts, environments, and large datasets
+.venv-training/
+runs/
+dataset/
+backup/
+human_loop/
+reports/annotation_previews/
+reports/evaluation/
+reports/training_smoke/
+*.pt
+*.lock

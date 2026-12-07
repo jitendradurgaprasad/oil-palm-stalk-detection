@@ -1,0 +1,124 @@
+{
+  "model": "Baseline V2 \u00b7 YOLO26n",
+  "weights": "C:\\Users\\M jitendra\\OneDrive\\Desktop\\palm_fruit_3\\runs\\palm_stalk_baseline_v2\\weights\\best.pt",
+  "split": "test",
+  "images": 13,
+  "ground_truth_stalks": 154,
+  "image_size": 640,
+  "nms_iou": 0.7,
+  "matching_iou": 0.5,
+  "prediction_floor_confidence": 0.001,
+  "thresholds": [
+    {
+      "confidence": 0.05,
+      "detections": 612,
+      "true_positives": 126,
+      "false_positives": 486,
+      "false_negatives": 28,
+      "precision": 0.20588235294117646,
+      "recall": 0.8181818181818182,
+      "f1": 0.3289817232375979
+    },
+    {
+      "confidence": 0.1,
+      "detections": 413,
+      "true_positives": 118,
+      "false_positives": 295,
+      "false_negatives": 36,
+      "precision": 0.2857142857142857,
+      "recall": 0.7662337662337663,
+      "f1": 0.41622574955908287
+    },
+    {
+      "confidence": 0.15,
+      "detections": 316,
+      "true_positives": 114,
+      "false_positives": 202,
+      "false_negatives": 40,
+      "precision": 0.36075949367088606,
+      "recall": 0.7402597402597403,
+      "f1": 0.4851063829787233
+    },
+    {
+      "confidence": 0.2,
+      "detections": 240,
+      "true_positives": 105,
+      "false_positives": 135,
+      "false_negatives": 49,
+      "precision": 0.4375,
+      "recall": 0.6818181818181818,
+      "f1": 0.5329949238578681
+    },
+    {
+      "confidence": 0.25,
+      "detections": 202,
+      "true_positives": 101,
+      "false_positives": 101,
+      "false_negatives": 53,
+      "precision": 0.5,
+      "recall": 0.6558441558441559,
+      "f1": 0.5674157303370787
+    },
+    {
+      "confidence": 0.3,
+      "detections": 167,
+      "true_positives": 91,
+      "false_positives": 76,
+      "false_negatives": 63,
+      "precision": 0.5449101796407185,
+      "recall": 0.5909090909090909,
+      "f1": 0.5669781931464175
+    },
+    {
+      "confidence": 0.4,
+      "detections": 101,
+      "true_positives": 63,
+      "false_positives": 38,
+      "false_negatives": 91,
+      "precision": 0.6237623762376238,
+      "recall": 0.4090909090909091,
+      "f1": 0.4941176470588236
+    },
+    {
+      "confidence": 0.5,
+      "detections": 64,
+      "true_positives": 46,
+      "false_positives": 18,
+      "false_negatives": 108,
+      "precision": 0.71875,
+      "recall": 0.2987012987012987,
+      "f1": 0.4220183486238532
+    },
+    {
+      "confidence": 0.6,
+      "detections": 37,
+      "true_positives": 29,
+      "false_positives": 8,
+      "false_negatives": 125,
+      "precision": 0.7837837837837838,
+      "recall": 0.18831168831168832,
+      "f1": 0.30366492146596863
+    },
+    {
+      "confidence": 0.7,
+      "detections": 19,
+      "true_positives": 16,
+      "false_positives": 3,
+      "false_negatives": 138,
+      "precision": 0.8421052631578947,
+      "recall": 0.1038961038961039,
+      "f1": 0.18497109826589597
+    },
+    {
+      "confidence": 0.8,
+      "detections": 8,
+      "true_positives": 7,
+      "false_positives": 1,
+      "false_negatives": 147,
+      "precision": 0.875,
+      "recall": 0.045454545454545456,
+      "f1": 0.08641975308641976
+    }
+  ],
+  "notes": "Greedy confidence-ordered one-to-one box matching at IoU 0.50. Image size 640 matches the local interface default. This test set has already been used for model comparison; treat this sweep as exploratory, not as a new unbiased final estimate."
+}
