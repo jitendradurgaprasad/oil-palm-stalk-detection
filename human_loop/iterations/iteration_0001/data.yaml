@@ -1,0 +1,5 @@
+path: .
+train: C:/Users/M jitendra/OneDrive/Desktop/palm_fruits_4/human_loop/iterations/iteration_0001/train.txt
+val: C:/Users/M jitendra/OneDrive/Desktop/palm_fruits_4/human_loop/iterations/iteration_0001/val.txt
+names:
+  0: stalk

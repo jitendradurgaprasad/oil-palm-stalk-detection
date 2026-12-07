@@ -1,39 +1,13 @@
-# Python
 __pycache__/
 *.py[cod]
 .venv/
+.venv-training/
 venv/
 env/
-
-# Jupyter
 .ipynb_checkpoints/
-
-# IDE / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-
-# Archives / temporary files
-*.zip
-*.rar
-*.7z
-*.tmp
-
-# CVAT temporary/export files
-cvat_export/
-
-# Original source PDF
-Oilpalm project file 1.pdf
-
-# Training artifacts, environments, and large datasets
-.venv-training/
-runs/
-dataset/
-backup/
-human_loop/
-reports/annotation_previews/
-reports/evaluation/
-reports/training_smoke/
-*.pt
 *.lock
+runs/palm_stalk_yolov8m_interrupted_batch2/weights/*.pt

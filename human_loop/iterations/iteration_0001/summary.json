@@ -1,0 +1,16 @@
+{
+  "iteration": 1,
+  "checkpoint": "runs/human_loop/iteration_0001/weights/best.pt",
+  "reviewed_images": 45,
+  "training_images": 272,
+  "validation_images": 25,
+  "test_split_used": false,
+  "metrics": {
+    "metrics/precision(B)": 0.5701692978381432,
+    "metrics/recall(B)": 0.4842105263157895,
+    "metrics/mAP50(B)": 0.47938068450522414,
+    "metrics/mAP50-95(B)": 0.22309839733073095,
+    "fitness": 0.22309839733073095
+  },
+  "completed_at": "2026-10-31T14:15:14"
+}

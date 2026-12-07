@@ -1,0 +1,24 @@
+{
+  "split": "val",
+  "images": 25,
+  "weights": "C:\\Users\\M jitendra\\OneDrive\\Desktop\\palm_fruit_3\\runs\\palm_stalk_baseline_v2\\weights\\best.pt",
+  "model_size_bytes": 5357637,
+  "precision": 0.5393900691067963,
+  "recall": 0.5,
+  "map50": 0.4400044195861756,
+  "map50_95": 0.19058003204441182,
+  "per_class": {
+    "stalk": {
+      "precision": 0.5393900691067963,
+      "recall": 0.5,
+      "f1": 0.5189486460750228,
+      "map50": 0.4400044195861756,
+      "map50_95": 0.19058003204441182
+    }
+  },
+  "plots_dir": "C:\\Users\\M jitendra\\OneDrive\\Desktop\\palm_fruit_3\\reports\\evaluation\\val_20261010_165602",
+  "false_positives": 81,
+  "false_negatives": 91,
+  "inference_time_ms_per_image": 96.09983599977568,
+  "f1": 0.5189486460750228
+}
