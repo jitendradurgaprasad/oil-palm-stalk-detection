@@ -1,0 +1,6 @@
+path: dataset
+train: train/train.txt
+val: val/train.txt
+test: test/train.txt
+names:
+  0: stalk
